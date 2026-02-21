@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>L'Intelligence Artificielle - Projet Scolaire</title>
+    <style>
+        /* ============================================
+           CSS - LE STYLE DU SITE
+           ============================================ */
+
+        /* * = sélecteur universel (s'applique à tout) */
+        * {
+            margin: 0;        /* enlève les marges par défaut */
+            padding: 0;       /* enlève les espaces par défaut */
+            box-sizing: border-box;  /* calcule la taille correctement */
+        }
+
+        /* BODY = corps de la page */
+        body {
+            font-family: Arial, sans-serif;  /* police de caractère */
+            background-color: #1a1a2e;       /* couleur de fond bleu foncé */
+            color: #eee;                      /* couleur du texte gris clair */
+            min-height: 100vh;                /* hauteur minimum = 100% de l'écran */
+        }
+
+        /* HEADER = en-tête en haut de page */
+        header {
+            background-color: #16213e;  /* bleu un peu plus clair */
+            text-align: center;          /* texte centré */
+            padding: 40px;               /* espace intérieur de 40px */
+            border-bottom: 5px solid #0f3460;  /* bordure en bas */
+        }
+
+        header h1 {
+            color: #e94560;        /* rouge/corail */
+            font-size: 3em;        /* 3 fois la taille normale */
+            margin-bottom: 10px;   /* espace en dessous */
+        }
+
+        header p {
+            color: #a2d2ff;        /* bleu clair */
+            font-size: 1.3em;
+        }
+
+        /* NAV = barre de navigation */
+        nav {
+            background-color: #0f3460;  /* bleu marine */
+            padding: 15px;
+            text-align: center;
+            position: sticky;       /* reste collé en haut quand on scroll */
+            top: 0;                 /* colle au top */
+            z-index: 100;           /* passe devant les autres éléments */
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;  /* enlève le soulignement */
+            margin: 0 20px;         /* espace gauche et droite */
+            font-size: 1.1em;
+            font-weight: bold;      /* texte en gras */
+            padding: 8px 16px;
+            border-radius: 5px;     /* coins arrondis */
+            transition: background-color 0.3s;  /* animation douce */
+        }
+
+        /* :hover = quand la souris passe dessus */
+        nav a:hover {
+            background-color: #e94560;  /* devient rouge */
+        }
+
+        /* CONTAINER = boîte centrale */
+        .container {
+            max-width: 900px;    /* largeur maximum */
+            margin: 0 auto;      /* centré automatiquement */
+            padding: 20px;
+        }
+
+        /* SECTION = chaque partie du contenu */
+        section {
+            background-color: #16213e;
+            margin: 30px 0;      /* 30px en haut et en bas, 0 sur les côtés */
+            padding: 30px;
+            border-radius: 10px; /* coins arrondis */
+            border-left: 5px solid #e94560;  /* bordure rouge à gauche */
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);  /* ombre portée */
+        }
+
+        h2 {
+            color: #e94560;
+            font-size: 2em;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #0f3460;
+            padding-bottom: 10px;
+        }
+
+        h3 {
+            color: #a2d2ff;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+
+        p {
+            line-height: 1.8;    /* espace entre les lignes */
+            margin-bottom: 15px;
+            color: #ddd;
+        }
+
+        ul {
+            margin-left: 30px;   /* décale la liste à droite */
+            margin-bottom: 15px;
+        }
+
+        li {
+            margin-bottom: 10px;
+            color: #ddd;
+        }
+
+        /* VIDEO-BOX = conteneur de la vidéo */
+        .video-box {
+            background-color: #000;
+            border-radius: 10px;
+            overflow: hidden;    /* cache ce qui dépasse */
+            margin: 20px 0;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+        }
+
+        .video-box iframe {
+            width: 100%;         /* prend toute la largeur */
+            height: 450px;       /* hauteur fixe */
+            border: none;        /* pas de bordure */
+        }
+
+        /* TIMELINE = frise chronologique sans tableau */
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+        }
+
+        .timeline-item {
+            margin-bottom: 25px;
+            padding-left: 20px;
+            border-left: 3px solid #e94560;
+            position: relative;
+        }
+
+        .timeline-item::before {
+            content: "●";        /* ajoute un point */
+            color: #e94560;
+            position: absolute;
+            left: -12px;
+            font-size: 20px;
+        }
+
+        .timeline-date {
+            color: #e94560;
+            font-weight: bold;
+            font-size: 1.2em;
+            margin-bottom: 5px;
+        }
+
+        /* FOOTER = pied de page */
+        footer {
+            background-color: #16213e;
+            color: white;
+            text-align: center;
+            padding: 30px;
+            margin-top: 50px;
+            border-top: 5px solid #0f3460;
+        }
+
+        /* RESPONSIVE = pour les téléphones */
+        @media (max-width: 600px) {
+            header h1 { font-size: 2em; }
+            nav a { display: block; margin: 5px 0; }
+            .video-box iframe { height: 250px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================
+         HTML - LA STRUCTURE DU SITE
+         ============================================ -->
+
+    <!-- Audio de fond qui joue automatiquement -->
+    <audio id="background-music" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-15.mp3" type="audio/mpeg">
+        Votre navigateur ne supporte pas l'audio.
+    </audio>
+
+    <!-- EN-TÊTE -->
+    <header>
+        <h1>🤖 L'Intelligence Artificielle</h1>
+        <p>Découvrez le monde fascinant de l'IA</p>
+    </header>
+
+    <!-- NAVIGATION -->
+    <nav>
+        <a href="#accueil">Accueil</a>
+        <a href="#video">Vidéo</a>
+        <a href="#definition">Définition</a>
+        <a href="#histoire">Histoire</a>
+        <a href="#applications">Applications</a>
+    </nav>
+
+    <!-- CONTENU PRINCIPAL -->
+    <div class="container">
+
+        <!-- SECTION ACCUEIL -->
+        <section id="accueil">
+            <h2>🎯 Qu'est-ce que l'IA ?</h2>
+            <p>
+                L'<strong>intelligence artificielle (IA)</strong> est un domaine de l'informatique qui vise à créer des machines 
+                capables de réaliser des tâches qui nécessitent normalement l'intelligence humaine. Ces tâches incluent 
+                la reconnaissance de la parole, la prise de décision, la traduction de langues et la reconnaissance d'images.
+            </p>
+            <p>
+                L'IA transforme notre monde : assistants vocaux, voitures autonomes, diagnostic médical, et bien plus encore !
+            </p>
+        </section>
+
+        <!-- SECTION VIDÉO -->
+        <section id="video">
+            <h2>🎬 Vidéo Explicative</h2>
+            <p>Voici une vidéo qui explique simplement ce qu'est l'intelligence artificielle :</p>
+            
+            <div class="video-box">
+                <iframe 
+                    src="https://www.youtube.com/embed/0yCJMt9Mx9c" 
+                    title="Qu'est-ce que l'intelligence artificielle ?"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                    allowfullscreen>
+                </iframe>
+            </div>
+            
+            <p style="color: #a2d2ff; font-size: 0.9em;">
+                📹 Vidéo : "Qu'est-ce que l'intelligence artificielle ?" - Une explication claire et simple
+            </p>
+        </section>
+
+        <!-- SECTION DÉFINITION -->
+        <section id="definition">
+            <h2>📚 Les Concepts Clés</h2>
+            
+            <h3>🧠 Machine Learning (Apprentissage automatique)</h3>
+            <p>
+                Le Machine Learning permet aux machines d'apprendre à partir de données sans être explicitement programmées. 
+                C'est comme apprendre à un enfant à reconnaître un chat en lui montrant des milliers de photos de chats.
+            </p>
+
+            <h3>🌐 Réseaux de Neurones</h3>
+            <p>
+                Inspirés du cerveau humain, les réseaux de neurones artificiels sont des systèmes de calcul composés 
+                de neurones interconnectés qui traitent l'information en couches.
+            </p>
+
+            <h3>🎯 Deep Learning</h3>
+            <p>
+                L'apprentissage profond utilise de nombreuses couches de neurones pour analyser des données complexes 
+                comme des images, du son ou du texte.
+            </p>
+        </section>
+
+        <!-- SECTION HISTOIRE - SANS TABLEAU -->
+        <section id="histoire">
+            <h2>📅 Histoire de l'IA</h2>
+            
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-date">1950</div>
+                    <p><strong>Test de Turing</strong> - Alan Turing propose un test pour déterminer si une machine peut penser.</p>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-date">1956</div>
+                    <p><strong>Naissance de l'IA</strong> - Le terme "Intelligence Artificielle" est créé à la conférence de Dartmouth.</p>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-date">1997</div>
+                    <p><strong>Deep Blue</strong> - L'ordinateur d'IBM bat le champion du monde d'échecs Garry Kasparov.</p>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-date">2011</div>
+                    <p><strong>Watson</strong> - IBM Watson bat des champions humains au jeu télévisé Jeopardy!</p>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-date">2022</div>
+                    <p><strong>ChatGPT</strong> - Lancement de ChatGPT qui révolutionne l'interaction avec l'IA.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION APPLICATIONS -->
+        <section id="applications">
+            <h2>🚀 Applications de l'IA</h2>
+            
+            <h3>🏥 Santé</h3>
+            <ul>
+                <li>Diagnostic de maladies (cancer, maladies cardiaques)</li>
+                <li>Découverte de nouveaux médicaments</li>
+                <li>Chirurgie assistée par robot</li>
+            </ul>
+
+            <h3>🚗 Transport</h3>
+            <ul>
+                <li>Voitures autonomes (Tesla, Waymo)</li>
+                <li>Navigation GPS intelligente</li>
+                <li>Optimisation du trafic routier</li>
+            </ul>
+
+            <h3>📱 Communication</h3>
+            <ul>
+                <li>Assistants vocaux (Siri, Google Assistant, Alexa)</li>
+                <li>Traduction automatique</li>
+                <li>Correction automatique et prédiction de texte</li>
+            </ul>
+
+            <h3>🎮 Divertissement</h3>
+            <ul>
+                <li>Recommandations personnalisées (Netflix, Spotify)</li>
+                <li>Jeux vidéo avec ennemis intelligents</li>
+                <li>Création de musique et d'art par IA</li>
+            </ul>
+        </section>
+
+    </div>
+
+    <!-- PIED DE PAGE -->
+    <footer>
+        <p>&copy; 2026 - Projet Scolaire sur l'Intelligence Artificielle</p>
+        <p><strong>Réalisé par :</strong> El Halabi Karim</p>
+        <p><strong>Avec l'aide de :</strong> Bou Hadir Rabih et Ghraizy Omar</p>
+        <p style="color: #a2d2ff; margin-top: 10px;">🎓 Codé en HTML & CSS</p>
+    </footer>
+
+    <!-- ============================================
+         JAVASCRIPT - L'INTERACTIVITÉ
+         ============================================ -->
+    <script>
+        // Quand la page est complètement chargée...
+        window.addEventListener('load', function() {
+            // On récupère l'élément audio par son ID
+            var music = document.getElementById('background-music');
+            
+            // Règle le volume à 30%
+            music.volume = 0.3;
+            
+            // Essaie de jouer la musique
+            music.play().catch(function(error) {
+                // Si le navigateur bloque, on écrit un message dans la console
+                console.log("Lecture auto bloquée par le navigateur");
+            });
+        });
+    </script>
+
+</body>
+</html>
+
